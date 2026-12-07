@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="assets/animated-banner.svg" width="100%" alt="Moon Bot — AI Support Chatbot" />
+</div>
+
 # 🌙 Moon Bot — Enterprise AI Customer Support Platform
 
 <div align="center">
