@@ -9,7 +9,9 @@ try {
     const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
     if (m && !(m[1] in process.env)) process.env[m[1]] = m[2].replace(/^["']|["']$/g, "");
   }
-} catch {}
+} catch (err) {
+  if (err && err.code !== "ENOENT") console.warn("[server] .env read note:", err.message);
+}
 
 const KEY = process.env.GROQ_API_KEY;
 const PORT = process.env.PORT || 3000;
@@ -78,7 +80,9 @@ const server = http.createServer(async (req, res) => {
       if (!upstream.ok) {
         const text = await upstream.text();
         let msg = text;
-        try { msg = JSON.parse(text).error?.message || text; } catch {}
+        try { msg = JSON.parse(text).error?.message || text; } catch (parseErr) {
+          console.warn("[server] non-JSON error body:", parseErr?.message || parseErr);
+        }
         res.writeHead(upstream.status, { "Content-Type": "application/json" });
         return res.end(JSON.stringify({ error: msg }));
       }
