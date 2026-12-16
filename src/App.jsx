@@ -37,7 +37,7 @@ export default function App() {
 
   useEffect(() => { fetch("/api/config").then((r) => r.json()).then(setConfig).catch(() => {}); }, []);
   useEffect(() => {
-    try { localStorage.setItem(STORE, JSON.stringify(messages)); } catch {}
+    try { localStorage.setItem(STORE, JSON.stringify(messages)); } catch (err) { console.warn("[chat] storage write skipped:", err?.message || err); }
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages]);
   useEffect(() => {
@@ -88,7 +88,9 @@ export default function App() {
               acc += delta;
               setMessages([...next, { role: "assistant", content: acc }]);
             }
-          } catch {}
+          } catch (parseErr) {
+            console.warn("[chat] malformed SSE chunk skipped:", parseErr?.message || parseErr);
+          }
         }
       }
       if (!acc) throw new Error("No reply came back. Try sending that again.");
