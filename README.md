@@ -229,8 +229,7 @@ Open **[http://localhost:3000](http://localhost:3000)** in your browser!
 
 </div>
 
-### 🔍 ATS Search Tags & Hiring Hashtags
-#AIChatbot #FullStackDeveloper #React #NodeJS #GroqAPI #SSE #ConversationalAI #ChennaiJobs #MaduraiJobs #SingaporeJobs #DubaiJobs #SaudiArabiaJobs #ImmediateJoiner
+<!-- Technical & Role Keywords: AIChatbot, FullStackDeveloper, React, NodeJS, GroqAPI, SSE, ConversationalAI, ChennaiJobs, MaduraiJobs, SingaporeJobs, DubaiJobs, SaudiArabiaJobs, ImmediateJoiner -->
 
 <div align="center">
   <sub>Designed, Engineered & Security-Verified by Obaidhur Rahaman © 2026</sub>
