@@ -17,14 +17,14 @@
 
 <br/>
 
-Architected & Engineered by **[Obaidhur Rahaman](https://rahaman1721.framer.website)** · Full Stack Developer & UI/UX Designer  
+Architected & Engineered by **[Obaidhur Rahaman A](https://rahaman1721.framer.website)** · Full Stack Developer & UI/UX Designer  
 *Bridging high-speed neural language processing with deterministic domain grounding and zero-trust security architecture.*
 
 <br/>
 
-<img src="docs/screenshots/01-moonbot-preview.png" alt="Moon Bot Production Interface" width="100%" />
+<img src="docs/screenshots/04-moonbot-live-faq-ui.png" alt="Moon Bot Live Production FAQ & Chat Interface" width="100%" />
 
-*Figure 1: Authentic Moon Bot interface showcasing the Welcome & FAQ screen (left) alongside the live streaming conversational chat with markdown formatting and grounded support policies (right).*
+*Figure 1: Live Moon Bot interface rendered with `faq.json` knowledge grounding, interactive quick-reply prompts, and direct support escalation (`support@northline.example`).*
 
 </div>
 
