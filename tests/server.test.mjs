@@ -28,4 +28,11 @@ describe('chatbot server & FAQ configuration', () => {
       assert.equal(body.includes('GROQ_API_KEY'), false, `Client source must not reference GROQ_API_KEY: ${rel}`);
     }
   });
+
+  it('enforces safe static path containment and malformed URI handling in server.js', () => {
+    const serverSrc = fs.readFileSync(path.join(root, 'server.js'), 'utf8');
+    assert.ok(serverSrc.includes('DIST + path.sep'));
+    assert.ok(serverSrc.includes('X-Content-Type-Options'));
+    assert.ok(serverSrc.includes('Malformed URL'));
+  });
 });

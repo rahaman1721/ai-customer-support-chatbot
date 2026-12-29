@@ -100,11 +100,26 @@ const server = http.createServer(async (req, res) => {
 
   // Static files from the Vite build
   if (req.method === "GET") {
-    const clean = decodeURIComponent(req.url.split("?")[0]);
-    let file = path.join(DIST, clean === "/" ? "index.html" : clean);
-    if (!file.startsWith(DIST) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) file = path.join(DIST, "index.html");
+    if (req.url === "/health") {
+      res.writeHead(200, { "Content-Type": "application/json", "X-Content-Type-Options": "nosniff" });
+      return res.end(JSON.stringify({ status: "ok" }));
+    }
+    let clean = "/";
+    try {
+      clean = decodeURIComponent(req.url.split("?")[0]);
+    } catch {
+      return res.writeHead(400).end("Malformed URL");
+    }
+    let file = path.resolve(DIST, "." + clean);
+    if (clean === "/") file = path.join(DIST, "index.html");
+    const insideDist = file === DIST || file.startsWith(DIST + path.sep);
+    if (!insideDist || !fs.existsSync(file) || fs.statSync(file).isDirectory()) file = path.join(DIST, "index.html");
     if (!fs.existsSync(file)) return res.writeHead(500).end("Run `npm run build` first.");
-    res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" });
+    res.writeHead(200, {
+      "Content-Type": TYPES[path.extname(file)] || "application/octet-stream",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+    });
     return res.end(fs.readFileSync(file));
   }
 
